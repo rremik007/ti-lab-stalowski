@@ -59,6 +59,10 @@ $cennik = $pdo->query('SELECT nazwa, cena FROM uslugi ORDER BY cena')->fetchAll(
 
         <section id="cennik">
             <h2>Cennik szczegółowy</h2>
+            <p>
+                <label for="max">Maksymalna cena (zł): </label>
+                <input type="number" id="max" min="0" step="10" placeholder="np. 150">
+            </p>
             <p id="status" role="status"></p>
             <table class="price-table">
                 <thead>
@@ -76,6 +80,9 @@ $cennik = $pdo->query('SELECT nazwa, cena FROM uslugi ORDER BY cena')->fetchAll(
                     <?php endforeach; ?>
                 </tbody>
             </table>
+
+            <h3>Popularność usług</h3>
+            <svg id="wykres" width="500" height="160" role="img" aria-label="Wykres popularności usług"></svg>
         </section>
     </main>
 
