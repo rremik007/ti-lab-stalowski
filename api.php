@@ -1,4 +1,5 @@
 <?php
+ini_set('display_errors', '0');
 session_start();
 require 'baza.php';
 
@@ -44,7 +45,7 @@ if ($metoda === 'POST') {
     $nazwa = trim($dane['nazwa'] ?? '');
     $cena = filter_var($dane['cena'] ?? null, FILTER_VALIDATE_INT);
 
-    if ($nazwa === '' || mb_strlen($nazwa) > 100 || $cena === false || $cena <= 0) {
+    if ($nazwa === '' || strlen($nazwa) > 200 || $cena === false || $cena <= 0) {
         odpowiedz(400, ['blad' => 'Podaj poprawną nazwę (1–100 znaków) oraz cenę większą od 0.']);
     }
 
