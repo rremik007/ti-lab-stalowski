@@ -59,6 +59,7 @@ $cennik = $pdo->query('SELECT nazwa, cena FROM uslugi ORDER BY cena')->fetchAll(
 
         <section id="cennik">
             <h2>Cennik szczegółowy</h2>
+            <p id="status" role="status"></p>
             <table class="price-table">
                 <thead>
                     <tr>
@@ -87,4 +88,4 @@ $cennik = $pdo->query('SELECT nazwa, cena FROM uslugi ORDER BY cena')->fetchAll(
     </footer>
 
 </body>
-</html>s
+</html>
